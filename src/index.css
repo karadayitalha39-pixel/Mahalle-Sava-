@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #110f12;
+    font-family: 'Barlow Condensed', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-display {
+  font-family: 'Big Shoulders Display', Impact, 'Arial Narrow', sans-serif;
+}
+
+.font-ui {
+  font-family: 'Barlow Condensed', system-ui, -apple-system, sans-serif;
+}
+
+.font-mono-num {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.arcade-text-shadow {
+  text-shadow:
+    0 3px 0 #180c08,
+    0 6px 14px rgba(0, 0, 0, 0.72);
+}
+
+.arcade-title-shadow {
+  text-shadow:
+    0 5px 0 #4a1208,
+    0 9px 0 #160907,
+    0 18px 34px rgba(0, 0, 0, 0.78);
+}
+
+.arcade-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.22) 3px,
+    rgba(0, 0, 0, 0.22) 4px
+  );
+}
+
+.arcade-vignette {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0) 56%,
+    rgba(10, 6, 8, 0.62) 100%
+  );
+}
+
+@keyframes bannerSlam {
+  0% {
+    opacity: 0;
+    transform: scale(1.65) translateY(-10px);
+  }
+  20% {
+    opacity: 1;
+    transform: scale(0.96) translateY(0);
+  }
+  32% {
+    transform: scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-banner-slam {
+  animation: bannerSlam 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes vsPulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+.animate-vs-pulse {
+  animation: vsPulse 0.9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-banner-slam,
+  .animate-vs-pulse {
+    animation: none;
+  }
+}

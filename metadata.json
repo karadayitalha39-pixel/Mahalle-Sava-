@@ -1,0 +1,6 @@
+{
+  "name": "Mahalle Savaşı",
+  "description": "1990'lar Street Fighter tarzı nostaljik Türk mahallesi 2D arcade dövüş oyunu.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
